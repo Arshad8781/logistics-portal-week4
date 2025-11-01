@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+public/assets/*.gltf filter=lfs diff=lfs merge=lfs -text
+public/assets/*.glb filter=lfs diff=lfs merge=lfs -text
+public/assets/*.bin filter=lfs diff=lfs merge=lfs -text
