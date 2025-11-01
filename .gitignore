@@ -1,2 +1,12 @@
-node_modules
-node_modules
+# Node.js dependencies
+node_modules/
+
+# Environment files
+.env
+
+# Logs
+*.log
+
+# OS/Editor junk
+.DS_Store
+Thumbs.db
