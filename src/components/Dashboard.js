@@ -1,4 +1,26 @@
 import React from 'react';
+import { motion } from 'framer-motion';
+
+const NeonButton = ({ children, onClick, className = '', ...props }) => {
+  const handleClick = (e) => {
+    const btn = e.currentTarget;
+    const rect = btn.getBoundingClientRect();
+    const ripple = document.createElement('span');
+    ripple.className = 'ripple';
+    ripple.style.left = `${e.clientX - rect.left}px`;
+    ripple.style.top = `${e.clientY - rect.top}px`;
+    btn.appendChild(ripple);
+    setTimeout(() => {
+      ripple.remove();
+    }, 600);
+    onClick && onClick(e);
+  };
+  return (
+    <button {...props} onClick={handleClick} className={`neon-btn ${className}`}>
+      {children}
+    </button>
+  );
+};
 
 const Dashboard = () => {
   const quickStats = [
@@ -22,73 +44,91 @@ const Dashboard = () => {
         <p className="text-gray-600">Welcome to your logistics management portal</p>
       </div>
 
-      {/* Quick Stats */}
+      {/* Quick Stats - glassmorphic with tilt */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         {quickStats.map((stat, index) => (
-          <div key={index} className="bg-white p-4 rounded-lg shadow border">
+          <motion.div
+            key={index}
+            className="glass-card p-4 rounded-lg border"
+            whileHover={{ scale: 1.02 }}
+            onMouseMove={(e) => {
+              const card = e.currentTarget;
+              const rect = card.getBoundingClientRect();
+              const x = e.clientX - rect.left;
+              const y = e.clientY - rect.top;
+              const rotateY = ((x / rect.width) - 0.5) * 12;
+              const rotateX = ((y / rect.height) - 0.5) * -12;
+              card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg)';
+            }}
+          >
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">{stat.title}</p>
-                <p className="text-2xl font-bold text-gray-800">{stat.value}</p>
+                <p className="text-sm font-medium text-blue-200">{stat.title}</p>
+                <p className="text-2xl font-bold text-white">{stat.value}</p>
               </div>
               <div className="text-3xl">{stat.icon}</div>
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Quick Actions */}
-        <div className="bg-white p-6 rounded-lg shadow border">
+        <motion.div className="glass-card p-6 rounded-lg border"
+          whileHover={{ scale: 1.02 }}
+        >
           <h3 className="text-lg font-semibold mb-4">Quick Actions</h3>
           <div className="grid grid-cols-2 gap-4">
-            <button 
+            <NeonButton 
               onClick={() => window.location.href = '#shipments'}
-              className="p-4 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors text-center"
+              className="neon-primary p-4 rounded-lg w-full text-center"
             >
               <div className="text-2xl mb-2">📦</div>
               <div className="font-medium">Track Shipment</div>
-            </button>
-            <button 
+            </NeonButton>
+            <NeonButton 
               onClick={() => window.location.href = '#warehouse'}
-              className="p-4 bg-green-50 hover:bg-green-100 rounded-lg transition-colors text-center"
+              className="p-4 rounded-lg w-full text-center"
             >
               <div className="text-2xl mb-2">🏭</div>
               <div className="font-medium">View Inventory</div>
-            </button>
-            <button 
+            </NeonButton>
+            <NeonButton 
               onClick={() => window.location.href = '#live-status'}
-              className="p-4 bg-yellow-50 hover:bg-yellow-100 rounded-lg transition-colors text-center"
+              className="neon-primary p-4 rounded-lg w-full text-center"
             >
               <div className="text-2xl mb-2">📡</div>
               <div className="font-medium">Live Updates</div>
-            </button>
-            <button className="p-4 bg-purple-50 hover:bg-purple-100 rounded-lg transition-colors text-center">
+            </NeonButton>
+            <NeonButton className="p-4 rounded-lg w-full text-center">
               <div className="text-2xl mb-2">📊</div>
               <div className="font-medium">Reports</div>
-            </button>
+            </NeonButton>
           </div>
-        </div>
+        </motion.div>
 
         {/* Recent Activities */}
-        <div className="bg-white p-6 rounded-lg shadow border">
+        <motion.div className="glass-card p-6 rounded-lg border" whileHover={{ scale: 1.02 }}>
           <h3 className="text-lg font-semibold mb-4">Recent Activities</h3>
           <div className="space-y-3">
             {recentActivities.map((activity, index) => (
-              <div key={index} className="flex items-center justify-between p-3 hover:bg-gray-50 rounded">
+              <div key={index} className="flex items-center justify-between p-3 hover:bg-blue-500/10 rounded">
                 <div>
-                  <p className="font-medium text-gray-800">{activity.action}</p>
-                  <p className="text-sm text-gray-600">by {activity.user}</p>
+                  <p className="font-medium text-white">{activity.action}</p>
+                  <p className="text-sm text-blue-100">by {activity.user}</p>
                 </div>
-                <span className="text-sm text-gray-500">{activity.time}</span>
+                <span className="text-sm text-blue-100">{activity.time}</span>
               </div>
             ))}
           </div>
-        </div>
+        </motion.div>
       </div>
 
       {/* System Status */}
-      <div className="mt-6 bg-white p-6 rounded-lg shadow border">
+      <motion.div className="mt-6 glass-card p-6 rounded-lg border" whileHover={{ scale: 1.01 }}>
         <h3 className="text-lg font-semibold mb-4">System Status</h3>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <div className="text-center p-4 border rounded-lg">
@@ -112,7 +152,7 @@ const Dashboard = () => {
             <div className="text-sm text-gray-600">Protected</div>
           </div>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 };

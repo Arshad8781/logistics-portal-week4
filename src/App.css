@@ -1,5 +1,27 @@
 /* Tailwind CSS is used via CDN in public/index.html, so we don't need much here */
 
+/* Theme variables */
+:root {
+  --bg: #0b1020;
+  --fg: #e2f3ff;
+  --card-bg: rgba(12, 18, 30, 0.6);
+  --card-border: rgba(56, 189, 248, 0.22);
+  --accent: #38bdf8;
+  --neon: rgba(56, 189, 248, 0.6);
+  --shadow-strong: rgba(0, 0, 0, 0.6);
+  --shadow-soft: rgba(0, 0, 0, 0.5);
+}
+.theme-light {
+  --bg: #f4f7fb;
+  --fg: #111827;
+  --card-bg: rgba(255, 255, 255, 0.75);
+  --card-border: rgba(59, 130, 246, 0.25);
+  --accent: #2563eb;
+  --neon: rgba(59, 130, 246, 0.65);
+  --shadow-strong: rgba(0, 0, 0, 0.2);
+  --shadow-soft: rgba(0, 0, 0, 0.15);
+}
+
 /* Additional custom styles if needed */
 body {
   margin: 0;
@@ -8,9 +30,131 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background: var(--bg);
+  color: var(--fg);
 }
 
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
+}
+
+/* Futuristic 3D interface styles */
+.futuristic-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0; /* content stacks above */
+}
+
+.app-layer {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  color: var(--fg);
+}
+
+/* Floating glass nav */
+.floating-nav {
+  backdrop-filter: blur(12px);
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 10px 30px var(--shadow-soft), 0 0 24px rgba(56, 189, 248, 0.25);
+}
+
+/* Glassmorphic cards */
+.glass-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 28px var(--shadow-soft);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transform-style: preserve-3d;
+  color: var(--fg);
+}
+.glass-card:hover {
+  box-shadow: 0 20px 44px var(--shadow-strong), 0 0 22px rgba(56, 189, 248, 0.35);
+}
+
+/* Neon button with glow */
+.neon-btn {
+  position: relative;
+  overflow: hidden;
+  color: var(--fg);
+  border: 1px solid var(--neon);
+  background: color-mix(in oklab, var(--accent) 12%, transparent);
+  box-shadow: 0 0 12px color-mix(in oklab, var(--accent) 45%, transparent), inset 0 0 8px color-mix(in oklab, var(--accent) 30%, transparent);
+}
+.neon-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent, color-mix(in oklab, var(--accent) 20%, transparent), transparent);
+  opacity: 0.0;
+  transition: opacity 200ms ease;
+}
+.neon-btn:hover {
+  box-shadow: 0 0 16px color-mix(in oklab, var(--accent) 70%, transparent), inset 0 0 12px color-mix(in oklab, var(--accent) 50%, transparent);
+  transform: translateY(-1px);
+}
+.neon-btn:hover::before {
+  opacity: 0.35;
+}
+.neon-btn .ripple {
+  position: absolute;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: ripple 600ms ease-out;
+  background: radial-gradient(circle, color-mix(in oklab, var(--accent) 80%, transparent) 0%, transparent 70%);
+  width: 200px;
+  height: 200px;
+  opacity: 0.7;
+}
+
+/* Primary action variant */
+.neon-primary {
+  /* Override accent/neon within the button scope */
+  --accent: #f43f5e; /* rose */
+  --neon: rgba(244, 63, 94, 0.75);
+  border-width: 1.5px;
+  background: linear-gradient(135deg, color-mix(in oklab, var(--accent) 18%, transparent), transparent);
+  box-shadow: 0 0 16px color-mix(in oklab, var(--accent) 75%, transparent), inset 0 0 12px color-mix(in oklab, var(--accent) 50%, transparent);
+}
+.neon-primary:hover {
+  box-shadow: 0 0 22px color-mix(in oklab, var(--accent) 85%, transparent), inset 0 0 16px color-mix(in oklab, var(--accent) 60%, transparent);
+}
+@keyframes ripple {
+  0% { opacity: 0.8; transform: translate(-50%, -50%) scale(0.2); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* Chart pop-out effect */
+.chart-tilt {
+  transform-style: preserve-3d;
+  perspective: 900px;
+}
+.chart-tilt > div {
+  transform: translateZ(20px);
+}
+
+/* Text glow helper for readability on glass */
+.text-glow {
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5), 0 0 8px color-mix(in oklab, var(--accent) 20%, transparent);
+}
+
+/* High-contrast text helper */
+.hc-text {
+  color: var(--fg) !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+}
+
+/* Simple cluster marker style */
+.cluster-marker {
+  background: color-mix(in oklab, var(--accent) 20%, #0b1020);
+  border: 1px solid var(--card-border);
+  color: var(--fg);
+  padding: 6px 8px;
+  border-radius: 9999px;
+  box-shadow: 0 6px 16px var(--shadow-soft);
+  font-weight: 600;
 }

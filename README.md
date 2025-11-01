@@ -30,12 +30,17 @@ A React-based web portal for tracking and coordinating shipments, warehouse acti
    npm install
    \`\`\`
 
-3. Start the development server:
-   \`\`\`bash
-   npm start
-   \`\`\`
+3. Start the servers:
+   - Backend (mock API):
+     \`\`\`bash
+     node server.js
+     \`\`\`
+   - Frontend (React dev server):
+     \`\`\`bash
+     npm start
+     \`\`\`
 
-4. Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+4. Open [http://localhost:3000](http://localhost:3000) (or the shown port) to view it in the browser.
 
 ## Project Structure
 
@@ -63,4 +68,39 @@ A React-based web portal for tracking and coordinating shipments, warehouse acti
 
 ## Note
 
-This project uses mock data and simulated real-time updates for demonstration purposes.
+This project uses a mock API (\`server.js\`) and simulated real-time updates for demonstration purposes.
+
+## Backend Configuration (Dev and Prod)
+
+The frontend API client (\`src/services/api.js\`) calls either:
+- \`REACT_APP_API_BASE_URL\` if set (e.g., \`http://localhost:5000/api\` or \`https://api.example.com\`), or
+- \`/api\` by default, which is proxied to \`http://localhost:5000\` in development via the \`proxy\` field in \`package.json\`.
+
+Recommended setups:
+- Development (default):
+  - Keep the CRA proxy in \`package.json\`: \`"proxy": "http://localhost:5000"\`
+  - Run \`node server.js\` and \`npm start\` side-by-side.
+  - Frontend calls to \`/api/...\` are forwarded to the backend without CORS issues.
+
+- Production or remote backend:
+  - Create \`.env.local\` with:
+    \`\`\`
+    REACT_APP_API_BASE_URL=https://your-api-hostname
+    \`\`\`
+    (include \`/api\` if your backend prefixes routes)
+  - Remove or ignore the \`proxy\` in production builds.
+  - Backend should expose:
+    - \`GET /shipments?status&startDate&endDate&region\`
+    - \`GET /analytics?startDate&endDate\`
+
+## Mock Data and Edge Cases
+
+The mock API includes:
+- Multiple regions (North America, Europe, Asia, South America)
+- Mixed statuses (In Transit, Dispatched, Delivered, Delayed, Pending)
+- Varied weights including extreme values for stress testing
+- Entries with missing coordinates to simulate data quality issues
+
+Frontend safeguards:
+- The API client filters out shipments with invalid coordinates to prevent map errors.
+- Charts aggregate by day and month, handling sparse datasets.
